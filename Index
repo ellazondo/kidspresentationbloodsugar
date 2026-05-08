@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Sugar & Carbs — Lesson Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --orange: #f5820a;
+  --orange-light: #fff4e6;
+  --orange-mid: #ffe0b2;
+  --green: #2ecc71;
+  --green-dark: #1e8449;
+  --green-light: #e8faf0;
+  --blue: #3498db;
+  --blue-light: #ebf5fb;
+  --purple: #8e44ad;
+  --purple-light: #f5eef8;
+  --red: #e74c3c;
+  --red-light: #fdf2f1;
+  --yellow: #f1c40f;
+  --yellow-light: #fefde7;
+  --dark: #1a1a2e;
+  --text: #2c3e50;
+  --muted: #7f8c8d;
+  --border: #e0e0e0;
+  --white: #ffffff;
+  --bg: #fafaf8;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 32px 24px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+  border-radius: 24px;
+  padding: 36px 40px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,130,10,0.25) 0%, transparent 70%);
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -30px; left: 60px;
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46,204,113,0.15) 0%, transparent 70%);
+}
+
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.header h1 {
+  font-family: 'Baloo 2', cursive;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: white;
+  line-height: 1.15;
+  position: relative;
+  z-index: 1;
+}
+
+.header h1 span { color: var(--orange); }
+
+.header-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.badge-orange { background: rgba(245,130,10,0.2); color: #ffb347; border: 1.5px solid rgba(245,130,10,0.4); }
+.badge-green  { background: rgba(46,204,113,0.2); color: #6ee5a0; border: 1.5px solid rgba(46,204,113,0.4); }
+.badge-blue   { background: rgba(52,152,219,0.2); color: #89ccf0; border: 1.5px solid rgba(52,152,219,0.4); }
+
+.header-meta {
+  margin-top: 18px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.meta-item strong { color: white; }
+
+/* ── OBJECTIVES ── */
+.objectives {
+  background: var(--yellow-light);
+  border: 2px solid var(--yellow);
+  border-radius: 18px;
+  padding: 22px 26px;
+  margin-bottom: 28px;
+}
+
+.section-label {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.objectives .section-label { color: #b7770d; }
+
+.obj-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.obj-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: white;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  border: 1.5px solid #fde68a;
+}
+
+.obj-icon { font-size: 1.3rem; flex-shrink: 0; line-height: 1.3; }
+
+/* ── MATERIALS ── */
+.materials {
+  background: var(--blue-light);
+  border: 2px solid #aed6f1;
+  border-radius: 18px;
+  padding: 22px 26px;
+  margin-bottom: 28px;
+}
+
+.materials .section-label { color: #1a5276; }
+
+.mat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: white;
+  border: 1.5px solid #aed6f1;
+  border-radius: 50px;
+  padding: 6px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1a5276;
+}
+
+/* ── TIMELINE ── */
+.timeline-header {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.segment {
+  border-radius: 20px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.seg-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  position: relative;
+}
+
+.seg-time {
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 50px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.seg-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.15rem;
+  font-weight: 800;
+  flex: 1;
+}
+
+.seg-emoji {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.seg-duration {
+  font-size: 0.8rem;
+  font-weight: 800;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.seg-body {
+  padding: 0 22px 20px;
+}
+
+/* Segment color themes */
+.seg-warmup .seg-header   { background: #fff4e6; }
+.seg-warmup               { border: 2px solid var(--orange-mid); }
+.seg-warmup .seg-time     { background: var(--orange); color: white; }
+.seg-warmup .seg-title    { color: #b7530a; }
+
+.seg-learn .seg-header    { background: #e8faf0; }
+.seg-learn                { border: 2px solid #a9dfbf; }
+.seg-learn .seg-time      { background: var(--green-dark); color: white; }
+.seg-learn .seg-title     { color: var(--green-dark); }
+
+.seg-activity .seg-header { background: #ebf5fb; }
+.seg-activity             { border: 2px solid #aed6f1; }
+.seg-activity .seg-time   { background: var(--blue); color: white; }
+.seg-activity .seg-title  { color: #1a5276; }
+
+.seg-connect .seg-header  { background: #f5eef8; }
+.seg-connect              { border: 2px solid #d7bde2; }
+.seg-connect .seg-time    { background: var(--purple); color: white; }
+.seg-connect .seg-title   { color: #6c3483; }
+
+.seg-wrap .seg-header     { background: #fdf2f1; }
+.seg-wrap                 { border: 2px solid #f1948a; }
+.seg-wrap .seg-time       { background: var(--red); color: white; }
+.seg-wrap .seg-title      { color: #922b21; }
+
+/* Content blocks */
+.talking-points {
+  margin-bottom: 14px;
+}
+
+.talking-points h4 {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.tp-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+
+.tp-item::before {
+  content: '▸';
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+.seg-warmup .tp-item   { background: var(--orange-light); }
+.seg-warmup .tp-item::before { color: var(--orange); }
+
+.seg-learn .tp-item    { background: var(--green-light); }
+.seg-learn .tp-item::before { color: var(--green-dark); }
+
+.seg-activity .tp-item { background: var(--blue-light); }
+.seg-activity .tp-item::before { color: var(--blue); }
+
+.seg-connect .tp-item  { background: var(--purple-light); }
+.seg-connect .tp-item::before { color: var(--purple); }
+
+.seg-wrap .tp-item     { background: var(--red-light); }
+.seg-wrap .tp-item::before { color: var(--red); }
+
+/* Script snippets */
+.script-box {
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.65;
+  margin-bottom: 14px;
+  border-left: 4px solid;
+  position: relative;
+}
+
+.script-box::before {
+  content: '💬 Say it like this:';
+  display: block;
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+  opacity: 0.7;
+}
+
+.seg-warmup .script-box   { background: var(--orange-light); border-color: var(--orange); color: #7d3a00; }
+.seg-learn .script-box    { background: var(--green-light); border-color: var(--green-dark); color: #1a5c38; }
+.seg-activity .script-box { background: var(--blue-light); border-color: var(--blue); color: #1a5276; }
+.seg-connect .script-box  { background: var(--purple-light); border-color: var(--purple); color: #512e5f; }
+.seg-wrap .script-box     { background: var(--red-light); border-color: var(--red); color: #7b241c; }
+
+/* Activity card */
+.activity-card {
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.activity-card h4 {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.activity-card p, .activity-card li {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.activity-card ul { padding-left: 18px; }
+.activity-card li { margin-bottom: 4px; }
+
+.seg-warmup .activity-card   { background: var(--orange-light); border: 1.5px solid var(--orange-mid); }
+.seg-warmup .activity-card h4 { color: #b7530a; }
+
+.seg-learn .activity-card    { background: var(--green-light); border: 1.5px solid #a9dfbf; }
+.seg-learn .activity-card h4 { color: var(--green-dark); }
+
+.seg-activity .activity-card { background: var(--blue-light); border: 1.5px solid #aed6f1; }
+.seg-activity .activity-card h4 { color: #1a5276; }
+
+.seg-connect .activity-card  { background: var(--purple-light); border: 1.5px solid #d7bde2; }
+.seg-connect .activity-card h4 { color: #6c3483; }
+
+.seg-wrap .activity-card     { background: var(--red-light); border: 1.5px solid #f1948a; }
+.seg-wrap .activity-card h4  { color: #922b21; }
+
+/* Key concept callout */
+.concept-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--dark);
+  color: white;
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+
+.concept-callout .icon { font-size: 1.6rem; flex-shrink: 0; }
+.concept-callout p { font-size: 0.9rem; font-weight: 700; line-height: 1.6; }
+.concept-callout strong { color: var(--orange); }
+
+/* Metformin note */
+.med-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #fef9e7;
+  border: 2px solid #f7dc6f;
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+
+.med-note .icon { font-size: 1.4rem; flex-shrink: 0; }
+.med-note p { font-size: 0.88rem; font-weight: 700; color: #7d6608; line-height: 1.5; }
+.med-note p strong { color: #6e2f0a; }
+
+/* Divider */
+.seg-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0 22px 16px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--border);
+}
+
+@media print {
+  body { background: white; padding: 16px; }
+  .segment { break-inside: avoid; }
+  .header { background: #1a1a2e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <h1>🍭 Blood Sugar & <span>Carbohydrates</span><br>Lesson Plan</h1>
+    </div>
+    <div class="header-badges">
+      <span class="badge badge-orange">⏱ 60 Minutes</span>
+      <span class="badge badge-green">👧 Age 10</span>
+      <span class="badge badge-blue">💊 Metformin Patient</span>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="meta-item">🎯 <strong>Goal:</strong> Understand how carbs affect blood sugar & why it matters</div>
+    <div class="meta-item">🏥 <strong>Program:</strong> Nourish</div>
+    <div class="meta-item">🩺 <strong>Context:</strong> Overweight, kosher diet</div>
+  </div>
+</div>
+
+<!-- LEARNING OBJECTIVES -->
+<div class="objectives">
+  <div class="section-label">⭐ By the End of This Session, She Will Be Able To...</div>
+  <div class="obj-grid">
+    <div class="obj-item"><span class="obj-icon">🍬</span> Explain what blood sugar is in simple terms</div>
+    <div class="obj-item"><span class="obj-icon">🍞</span> Identify which foods raise blood sugar (carbs)</div>
+    <div class="obj-item"><span class="obj-icon">🎢</span> Describe what a blood sugar "spike and crash" feels like</div>
+    <div class="obj-item"><span class="obj-icon">🧀</span> Explain why pairing carbs with protein/fat helps</div>
+    <div class="obj-item"><span class="obj-icon">💊</span> Understand in simple terms what Metformin does</div>
+    <div class="obj-item"><span class="obj-icon">🍽️</span> Connect this learning to her snack builder handout</div>
+  </div>
+</div>
+
+<!-- MATERIALS -->
+<div class="materials">
+  <div class="section-label">🎒 Materials Needed</div>
+  <div class="mat-grid">
+    <span class="mat-chip">📊 Blood sugar rollercoaster drawing (provided below)</span>
+    <span class="mat-chip">🃏 Food sorting cards (carb vs. non-carb)</span>
+    <span class="mat-chip">🍽️ Her snack builder handout</span>
+    <span class="mat-chip">✏️ Colored markers or crayons</span>
+    <span class="mat-chip">📋 Blank paper for drawing</span>
+    <span class="mat-chip">🏷️ Sticky notes (optional)</span>
+    <span class="mat-chip">🧩 Printed food photos or plastic food models (optional)</span>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline-header">📋 Session Timeline</div>
+
+<!-- SEGMENT 1 -->
+<div class="segment seg-warmup">
+  <div class="seg-header">
+    <span class="seg-emoji">👋</span>
+    <span class="seg-time">0–5 min</span>
+    <span class="seg-title">Welcome & Check-In</span>
+    <span class="seg-duration">5 min</span>
+  </div>
+  <div class="seg-body">
+    <div class="script-box">
+      "Hey! Before we get started today, I want to ask — how has this week been? Did you get a chance to try anything from your snack builder? What did you pick?"
+    </div>
+    <div class="talking-points">
+      <h4>Talking Points</h4>
+      <div class="tp-item">Celebrate any effort, however small — even noticing hunger cues counts</div>
+      <div class="tp-item">Quick hunger scale check-in: "Where are you right now on the scale?"</div>
+      <div class="tp-item">Tee up the session: "Today we're going to learn something really cool about how your body uses food for energy — it's basically like being a scientist about your own body."</div>
+    </div>
+  </div>
+</div>
+
+<!-- SEGMENT 2 -->
+<div class="segment seg-learn">
+  <div class="seg-header">
+    <span class="seg-emoji">🍬</span>
+    <span class="seg-time">5–15 min</span>
+    <span class="seg-title">What IS Blood Sugar? (The Basics)</span>
+    <span class="seg-duration">10 min</span>
+  </div>
+  <div class="seg-body">
+    <div class="concept-callout">
+      <span class="icon">💡</span>
+      <p>Keep it concrete and body-centered. Use the word <strong>"glucose"</strong> once and explain it simply — kids this age can handle real vocabulary if it's explained well. Avoid the word "diabetes" unless she brings it up.</p>
+    </div>
+    <div class="script-box">
+      "So here's the deal — when you eat food, your body breaks it down into a type of sugar called glucose. That glucose goes into your blood and travels all around your body to give your cells energy. Think of it like fuel for a car — your body needs it to run.<br><br>
+      The amount of glucose in your blood is called your blood sugar. And your body works really hard to keep it in just the right zone — not too high, not too low. When it's in that sweet spot, you feel great — focused, energized, in a good mood. When it goes out of that zone, you feel it."
+    </div>
+    <div class="talking-points">
+      <h4>Key Points to Cover</h4>
+      <div class="tp-item">Blood sugar is natural and everyone has it — it's not a bad thing</div>
+      <div class="tp-item">Your body has a hormone called insulin that acts like a "key" — it unlocks the door to your cells so glucose can get in</div>
+      <div class="tp-item">When blood sugar is too low: shaky, dizzy, hard to concentrate, grumpy, headache</div>
+      <div class="tp-item">When blood sugar is too high: tired, heavy feeling, hard to focus, thirsty</div>
+      <div class="tp-item">Ask: "Have you ever felt really shaky or grumpy and then eaten something and felt better? That was low blood sugar!"</div>
+    </div>
+    <div class="activity-card">
+      <h4>✏️ Mini Activity — Draw Your Body</h4>
+      <p>Have her draw a quick stick figure and label: mouth → stomach → blood → cells. Draw little glucose dots traveling through the blood. Keep it fun and messy — it's about the concept, not the art!</p>
+    </div>
+  </div>
+</div>
+
+<!-- SEGMENT 3 -->
+<div class="segment seg-activity">
+  <div class="seg-header">
+    <span class="seg-emoji">🎢</span>
+    <span class="seg-time">15–30 min</span>
+    <span class="seg-title">The Rollercoaster — How Carbs Work</span>
+    <span class="seg-duration">15 min</span>
+  </div>
+  <div class="seg-body">
+    <div class="script-box">
+      "Now here's where it gets really interesting. Not all foods affect your blood sugar the same way. The ones that raise it the fastest are called carbohydrates — or carbs for short.<br><br>
+      When you eat a lot of carbs at once — especially without anything else — your blood sugar shoots up really fast, like the top of a rollercoaster. Then your body sends out a big rush of insulin to bring it back down. But sometimes it brings it down TOO fast, and you crash. Sound familiar? That super tired, can't-think feeling after lunch? That's the crash."
+    </div>
+    <div class="activity-card">
+      <h4>🎢 Draw the Rollercoaster Together</h4>
+      <ul>
+        <li>Draw a big hill — going up is the "spike," coming down fast is the "crash"</li>
+        <li>Label the top: "Sugar rush! Hyper, then tired"</li>
+        <li>Label the bottom: "Crash — grumpy, shaky, can't focus"</li>
+        <li>Then draw a gentle rolling hill next to it — "This is what happens when we balance our plate"</li>
+        <li>Label that one: "Steady energy — focused, happy, not starving"</li>
+      </ul>
+    </div>
+    <div class="talking-points">
+      <h4>Carbs to Know — Kid-Friendly Examples</h4>
+      <div class="tp-item">Fast carbs (spike quickly): juice, candy, white bread, crackers, chips, rice, pasta</div>
+      <div class="tp-item">Slower carbs (gentler rise): fruits, vegetables, whole grains, beans</div>
+      <div class="tp-item">Not carbs at all: cheese, eggs, meat, fish, nuts, seeds — these barely affect blood sugar</div>
+    </div>
+    <div class="activity-card">
+      <h4>🃏 Food Sorting Game (5 min)</h4>
+      <p>Lay out food cards or pictures. Ask her to sort them into 3 piles:</p>
+      <ul>
+        <li>🟡 <strong>Big carb</strong> (raises blood sugar fast)</li>
+        <li>🟢 <strong>Slow carb</strong> (raises it gently)</li>
+        <li>⚪ <strong>No carb</strong> (barely affects blood sugar)</li>
+      </ul>
+      <p style="margin-top:8px;">Use her agreed-upon foods from the snack builder — strawberries, peppers, cucumbers, crackers, Popcorners, chickpeas, edamame, yogurt, cheese stick. Discuss any she's unsure about.</p>
+    </div>
+    <div class="med-note">
+      <span class="icon">💊</span>
+      <p><strong>Metformin tie-in:</strong> "This is actually one reason your medicine is so helpful — it helps your body's insulin work better, so glucose gets into your cells more smoothly instead of building up in your blood. The food choices we're talking about help the medicine do its job even better."</p>
+    </div>
+  </div>
+</div>
+
+<!-- SEGMENT 4 -->
+<div class="segment seg-connect">
+  <div class="seg-header">
+    <span class="seg-emoji">🧀</span>
+    <span class="seg-time">30–45 min</span>
+    <span class="seg-title">The Power Pair — Carb + Protein/Fat</span>
+    <span class="seg-duration">15 min</span>
+  </div>
+  <div class="seg-body">
+    <div class="script-box">
+      "Okay so now you know that carbs raise blood sugar. But here's the secret weapon — when you eat a carb WITH a protein or fat, it slows everything down. The protein and fat are like speed bumps. Instead of that sharp rollercoaster spike, your blood sugar goes up nice and slowly, and comes down nice and slowly. Steady energy. No crash.<br><br>
+      This is exactly why we built your snack handout the way we did — one from each column, every time."
+    </div>
+    <div class="activity-card">
+      <h4>🔬 The "Speed Bump" Experiment — Visual Demo</h4>
+      <p>Use two drawn rollercoaster hills side by side:</p>
+      <ul>
+        <li><strong>Hill 1:</strong> Popcorners alone → sharp spike, fast crash</li>
+        <li><strong>Hill 2:</strong> Popcorners + cheese stick → gentle rise, slow fall, no crash</li>
+      </ul>
+      <p style="margin-top:8px;">Ask: "Which one would you rather feel like?" Then draw her typical after-school snack scenario on the rollercoaster. Would it spike or stay steady?</p>
+    </div>
+    <div class="talking-points">
+      <h4>Her Snack Builder — Connect the Dots</h4>
+      <div class="tp-item">Pull out her snack builder handout and go through 2–3 combos together</div>
+      <div class="tp-item">Ask her to pick her favorite combo from the handout and draw its rollercoaster — is it a spike or a gentle hill?</div>
+      <div class="tp-item">Discuss: what about breakfast? Does she usually eat carbs alone (cereal, toast) or paired with something?</div>
+      <div class="tp-item">Reinforce: this is also why eating breakfast before taking Metformin matters — medicine + food = steady blood sugar all morning</div>
+    </div>
+    <div class="script-box">
+      "So next time you're building a snack or breakfast, I want you to think: what's my speed bump? What am I pairing this carb with? It doesn't have to be perfect — even a small amount of protein makes a difference."
+    </div>
+  </div>
+</div>
+
+<!-- SEGMENT 5 -->
+<div class="segment seg-wrap">
+  <div class="seg-header">
+    <span class="seg-emoji">🌟</span>
+    <span class="seg-time">45–60 min</span>
+    <span class="seg-title">Review, Q&A & Goal Setting</span>
+    <span class="seg-duration">15 min</span>
+  </div>
+  <div class="seg-body">
+    <div class="activity-card">
+      <h4>🧠 Quick Knowledge Check — Make it a Game (5 min)</h4>
+      <p>Ask these questions casually, like a quiz show. High fives for correct answers:</p>
+      <ul>
+        <li>"What is blood sugar made of?" → Glucose from food</li>
+        <li>"What kind of food raises blood sugar the most?" → Carbs</li>
+        <li>"What happens after a big spike?" → A crash</li>
+        <li>"What's the secret weapon for slowing blood sugar down?" → Pairing with protein or fat</li>
+        <li>"Can you name one combo from your snack handout?" → Any correct answer wins!</li>
+      </ul>
+    </div>
+    <div class="talking-points">
+      <h4>Reinforce Key Messages</h4>
+      <div class="tp-item">Blood sugar isn't scary — it's just your body doing its job, and now she knows how to help it</div>
+      <div class="tp-item">No food is "bad" — it's about what you pair it with and how much</div>
+      <div class="tp-item">She is the expert on her own body — noticing how she feels after eating is a superpower</div>
+      <div class="tp-item">Her medicine is a teammate, not a replacement — food choices and medicine work together</div>
+    </div>
+    <div class="activity-card">
+      <h4>🎯 This Week's Goal (Let Her Choose)</h4>
+      <p>Offer 3 options and let her pick one:</p>
+      <ul>
+        <li>🌅 <strong>Breakfast challenge:</strong> Have a balanced breakfast (carb + protein) every day before school</li>
+        <li>🎒 <strong>Snack challenge:</strong> Use the snack builder handout for after-school snack 3 times this week</li>
+        <li>🔬 <strong>Body detective:</strong> Notice how she feels 30 minutes after eating — is it a spike or a gentle hill?</li>
+      </ul>
+    </div>
+    <div class="script-box">
+      "You just learned something that a lot of adults don't even know — how your own body processes food. That's pretty amazing. The goal isn't to be perfect. It's just to be curious about how you feel and make small choices that help your body feel its best. You've got this. Same time next week?"
+    </div>
+    <div class="med-note">
+      <span class="icon">💊</span>
+      <p><strong>Reminder for clinician:</strong> Before closing, check in with parent — any GI side effects from Metformin this week? Reinforce that taking the medication mid-meal (not before or after) with a balanced snack or meal continues to be the goal.</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Nourish Program — Session 2 Lesson Plan &nbsp;|&nbsp; Blood Sugar & Carbohydrates &nbsp;|&nbsp; Age 10 &nbsp;🌱
+</div>
+
+</body>
+</html>
